@@ -28,3 +28,7 @@ tools/ci-build-apk.sh
 ```
 
 The container builds the toolchain from the pinned upstream Dockerfile and uses a private NDK copy instead of requiring a FUSE device or privileged container. The APK step downloads and verifies the exact command-line tools and Gradle distributions, installs the required SDK packages, compiles the app, checks ELF hash parity, and verifies the debug signature. Logs go to `build-logs/`; the output on success is `app/build/outputs/apk/debug/app-debug.apk`. Then use the diagnostic tests in [engine.md](engine.md) on physical ARM64 hardware.
+
+## Initial execution status
+
+The workflow was pushed to `arena/891308fd-xp-pocket` (commit `ecdafd7`). GitHub returned no workflow runs on that branch. A manual `gh workflow run android-arm64.yml --ref arena/891308fd-xp-pocket` returned HTTP 404; the workflow is not registered on the default branch at the time of the attempt. This is not a QEMU compile failure: no remote build log exists yet. In this sandbox the local script stops at `Missing build prerequisite: Docker (Linux AMD64)`. No ARM64 executable or APK has been produced. Use the local procedure above or have a repository maintainer make the workflow available through the normal review/default-branch process and rerun it.
