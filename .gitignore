@@ -1,0 +1,15 @@
+.gradle/
+.idea/
+build/
+local.properties
+*.apk
+*.iso
+*.qcow2
+app/src/main/jniLibs/
+app/src/main/assets/firmware/
+
+.engine/
+
+__pycache__/
+
+/build-logs/

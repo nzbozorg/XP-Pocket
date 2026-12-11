@@ -1,0 +1,43 @@
+name: Android ARM64 QEMU and debug APK
+on:
+  push:
+    paths:
+      - '.github/workflows/android-arm64.yml'
+      - 'tools/**'
+      - 'app/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17.0.13+11'
+      - name: Cross-compile and verify Android ARM64 QEMU
+        run: tools/ci-build-engine.sh
+      - name: Assemble and verify debug APK
+        run: tools/ci-build-apk.sh
+      - name: Upload build logs and verification reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: android-arm64-build-logs
+          path: build-logs/
+          if-no-files-found: warn
+      - name: Upload verified debug APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: xp-pocket-arm64-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

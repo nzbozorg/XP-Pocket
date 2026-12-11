@@ -1,0 +1,11 @@
+name: Linux QEMU diagnostic
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-utils python3-pil python3-pycdlib
+      - run: |
+          PATH=/usr/bin:$PATH tools/build-diagnostic.sh /tmp/diagnostic.iso
+          /usr/bin/python3 tools/smoke-host.py /tmp/diagnostic.iso
